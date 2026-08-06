@@ -21,21 +21,16 @@ document.getElementById("result").style.display="none";
 
 async function generateSpeech(){
 
-const text = textarea.value.trim();
-
-if(text==""){
-
-alert("Please enter some text.");
-
-return;
-
-}
-
-document.getElementById("loading").style.display="block";
-
-const formData = new FormData();
+const formData=new FormData();
 
 formData.append("text",text);
+
+formData.append(
+    "voice",
+    document.getElementById("voice").value
+);
+
+document.getElementById("loading").style.display="block";
 
 const response = await fetch("/generate",{
 

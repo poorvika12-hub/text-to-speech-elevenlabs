@@ -2,166 +2,604 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Text To Speech</title>
 
-    <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<title>AI Text To Speech</title>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+
 </head>
+
 
 <body>
 
+
 <div class="background">
-    <div class="circle circle1"></div>
-    <div class="circle circle2"></div>
-    <div class="circle circle3"></div>
+
+<div class="circle circle1"></div>
+<div class="circle circle2"></div>
+<div class="circle circle3"></div>
+
 </div>
+
+
 
 <div class="container">
 
-    <h1>
-        <i class="fa-solid fa-microphone-lines"></i>
-        AI Text To Speech
-    </h1>
 
-    <p class="subtitle">
-        Convert text into realistic AI voices powered by ElevenLabs
-    </p>
 
-    <textarea
-        id="text"
-        rows="8"
-        maxlength="5000"
-        placeholder="Type your text here..."></textarea>
+<div class="theme-toggle">
 
-    <div class="counter">
-        <span id="count">0</span> / 5000 Characters
-    </div>
+<button id="themeBtn" onclick="toggleTheme()">
 
-    <div class="buttons">
+🌙 Dark Mode
 
-        <button class="clear-btn" onclick="clearText()">
-            <i class="fa-solid fa-trash"></i>
-            Clear
-        </button>
-
-        <button class="generate-btn" onclick="generateSpeech()">
-            <i class="fa-solid fa-wand-magic-sparkles"></i>
-            Generate Speech
-        </button>
-
-    </div>
-
-    <div id="loading" class="loading">
-        <div class="loader"></div>
-        <p>Generating AI Voice...</p>
-    </div>
-
-    <div id="result">
-
-        <h3>
-            <i class="fa-solid fa-volume-high"></i>
-            Generated Audio
-        </h3>
-
-        <audio id="player" controls></audio>
-
-        <br>
-
-        <a id="download" download="speech.mp3">
-            <button class="download-btn">
-                <i class="fa-solid fa-download"></i>
-                Download MP3
-            </button>
-        </a>
-
-    </div>
+</button>
 
 </div>
 
+
+
+<h1>
+
+<i class="fa-solid fa-microphone-lines"></i>
+
+AI Text To Speech
+
+</h1>
+
+
+
+<p class="subtitle">
+
+Convert text into realistic AI voices powered by ElevenLabs
+
+</p>
+
+
+
+
+
+<div class="voice-section">
+
+
+<label>
+
+<i class="fa-solid fa-microphone"></i>
+
+Select Voice
+
+</label>
+
+
+
+<select id="voice">
+
+
+<option value="hpp4J3VqNfWAUOO0d1Us">
+
+Roger
+
+</option>
+
+
+
+<option value="Xb7hH8MSUJpSbSDYk0k2">
+
+Alice
+
+</option>
+
+
+
+<option value="EXAVITQu4vr4xnSDxMaL">
+
+Sarah
+
+</option>
+
+
+
+<option value="nPczCjzI2devNBz1zQrb">
+
+Brian
+
+</option>
+
+
+
+</select>
+
+
+</div>
+
+
+
+
+
+
+<textarea
+
+id="text"
+
+rows="8"
+
+maxlength="5000"
+
+placeholder="Type your text here...">
+
+
+</textarea>
+
+
+
+
+
+<div class="counter">
+
+
+<span id="count">
+
+0
+
+</span>
+
+/ 5000 Characters
+
+
+</div>
+
+
+
+
+
+
+<div class="buttons">
+
+
+
+<button class="clear-btn" onclick="clearText()">
+
+
+<i class="fa-solid fa-trash"></i>
+
+Clear
+
+
+</button>
+
+
+
+
+
+<button class="generate-btn" onclick="generateSpeech()">
+
+
+
+<i class="fa-solid fa-wand-magic-sparkles"></i>
+
+
+Generate Speech
+
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+<div id="loading" class="loading">
+
+
+<div class="loader"></div>
+
+
+<p>
+
+Generating AI Voice...
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<div id="result">
+
+
+<h3>
+
+
+<i class="fa-solid fa-volume-high"></i>
+
+
+Generated Audio
+
+
+</h3>
+
+
+
+
+<audio id="player" controls></audio>
+
+
+
+
+<br><br>
+
+
+
+
+
+<a id="download" download="speech.mp3">
+
+
+
+<button class="download-btn">
+
+
+<i class="fa-solid fa-download"></i>
+
+
+Download MP3
+
+
+</button>
+
+
+</a>
+
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
 <script>
 
+
+
 const textarea=document.getElementById("text");
+
 const count=document.getElementById("count");
+
+
+
+
 
 textarea.addEventListener("input",()=>{
 
+
 count.innerHTML=textarea.value.length;
 
+
 });
+
+
+
+
+
+
 
 function clearText(){
 
+
 textarea.value="";
+
 
 count.innerHTML="0";
 
+
 document.getElementById("result").style.display="none";
 
+
 }
+
+
+
+
+
+
+
+
 
 async function generateSpeech(){
 
-const text=textarea.value.trim();
+
+
+const text = textarea.value.trim();
+
+
+const voice = document.getElementById("voice").value;
+
+
+
+
 
 if(text===""){
 
-alert("Please enter some text.");
+
+alert("Please enter some text");
+
 
 return;
 
+
 }
+
+
+
+
+
+
 
 document.getElementById("loading").style.display="block";
 
-const formData=new FormData();
+
+
+
+
+
+
+const formData = new FormData();
+
+
 
 formData.append("text",text);
 
-const response=await fetch("/generate",{
+
+formData.append("voice",voice);
+
+
+
+
+
+
+
+
+try{
+
+
+
+const response = await fetch("/generate",{
+
 
 method:"POST",
 
+
 body:formData
+
 
 });
 
+
+
+
+
+
+
 document.getElementById("loading").style.display="none";
+
+
+
+
+
+
+
 
 if(!response.ok){
 
-const err=await response.text();
 
-alert(err);
+const error = await response.text();
+
+
+alert(error);
+
 
 return;
 
+
 }
 
-const blob=await response.blob();
 
-const url=URL.createObjectURL(blob);
+
+
+
+
+
+const blob = await response.blob();
+
+
+
+
+const audioURL = URL.createObjectURL(blob);
+
+
+
+
+
+
 
 const player=document.getElementById("player");
 
-player.src=url;
+
+
+player.src=audioURL;
+
+
 
 player.play();
 
-document.getElementById("download").href=url;
+
+
+
+
+
+
+
+document.getElementById("download").href=audioURL;
+
+
 
 document.getElementById("result").style.display="block";
 
+
+
+
+
 }
+
+
+
+catch(error){
+
+
+
+document.getElementById("loading").style.display="none";
+
+
+
+alert(
+
+"Error : "+error
+
+);
+
+
+
+}
+
+
+
+}
+
+
+
+
+
+
+
+
+
+function toggleTheme(){
+
+
+
+const body=document.body;
+
+
+const btn=document.getElementById("themeBtn");
+
+
+
+
+body.classList.toggle("light");
+
+
+
+
+
+
+if(body.classList.contains("light")){
+
+
+btn.innerHTML="☀ Light Mode";
+
+
+localStorage.setItem("theme","light");
+
+
+}
+
+else{
+
+
+btn.innerHTML="🌙 Dark Mode";
+
+
+localStorage.setItem("theme","dark");
+
+
+}
+
+
+
+}
+
+
+
+
+
+
+
+
+window.onload=function(){
+
+
+
+const savedTheme=localStorage.getItem("theme");
+
+
+
+if(savedTheme==="light"){
+
+
+
+document.body.classList.add("light");
+
+
+document.getElementById("themeBtn").innerHTML="☀ Light Mode";
+
+
+
+}
+
+
+
+}
+
+
+
+
+
 
 </script>
 
+
+
 </body>
+
 </html>
